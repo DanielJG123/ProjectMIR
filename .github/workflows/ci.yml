@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install native prerequisites
+        run: sudo apt-get update && sudo apt-get install --yes libboost-dev ninja-build
+      - name: Build and install ProjectMIR
+        run: python -m pip install --upgrade pip && python -m pip install ".[dev]"
+      - name: Verify typed package marker
+        run: python -c "from importlib.resources import files; assert files('projectmir').joinpath('py.typed').is_file()"
+      - name: Run Python tests
+        env:
+          MPLBACKEND: Agg
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m pytest -q -p no:cacheprovider
+      - name: Run minimal example
+        run: python examples/basic_usage.py
+
+  native:
+    name: Native C++17
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native prerequisites
+        run: sudo apt-get update && sudo apt-get install --yes cmake libboost-dev ninja-build
+      - name: Configure
+        run: >-
+          cmake -S cpp -B cpp/build-ci -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DPROJECTMIR_BUILD_PYTHON=OFF
+          -DPROJECTMIR_BUILD_TESTS=ON
+      - name: Build
+        run: cmake --build cpp/build-ci --config Release
+      - name: Run native tests
+        run: ctest --test-dir cpp/build-ci --build-config Release --output-on-failure
+      - name: Install native package
+        run: cmake --install cpp/build-ci --prefix "$RUNNER_TEMP/projectmir"
+      - name: Configure installed-package consumer
+        run: >-
+          cmake -S cpp/tests/package_consumer -B cpp/build-consumer -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/projectmir"
+      - name: Build installed-package consumer
+        run: cmake --build cpp/build-consumer --config Release
+      - name: Run installed-package consumer
+        run: ./cpp/build-consumer/projectmir_package_consumer

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.12"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "projectmir"
+version = "0.2.0"
+description = "Maximum-area interior rectangles for simple polygons"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = ["shapely>=2.0"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+dev = ["matplotlib>=3.7", "pytest>=8.0", "scipy>=1.10"]
+
+[project.scripts]
+random-polygon = "projectmir.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.scikit-build]
+cmake.source-dir = "cpp"
+cmake.args = ["-G", "Ninja", "-DPROJECTMIR_BUILD_TESTS=OFF", "-DPROJECTMIR_INSTALL_CPP=OFF"]
+ninja.make-fallback = false
+wheel.packages = ["src/projectmir"]
+sdist.exclude = ["**/__pycache__", "**/*.pyc", "cpp/build*", ".pytest_cache", ".tmp*", ".vscode", "examples/output", "examples/staircase_viewer.html", "benchmarks/results"]

@@ -1,0 +1,1280 @@
+{
+ "schema": 1,
+ "cases": [
+  {
+   "id": "G1-01-taper",
+   "group": "G1",
+   "description": "tapered rectangle (one oblique side)",
+   "label": "synthetic, inspired by one practitioner's description; not a measured office boundary",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     18.4,
+     0.0
+    ],
+    [
+     15.7,
+     9.3
+    ],
+    [
+     0.0,
+     9.3
+    ]
+   ],
+   "properties": {
+    "n": 4,
+    "reflex": 0,
+    "distinct_edge_directions_mod_half_pi": 2,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 158.565
+   }
+  },
+  {
+   "id": "G1-02-chamfer",
+   "group": "G1",
+   "description": "rectangle with one chamfered corner",
+   "label": "synthetic, inspired by one practitioner's description; not a measured office boundary",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     21.3,
+     0.0
+    ],
+    [
+     21.3,
+     7.9
+    ],
+    [
+     17.6,
+     11.2
+    ],
+    [
+     0.0,
+     11.2
+    ]
+   ],
+   "properties": {
+    "n": 5,
+    "reflex": 0,
+    "distinct_edge_directions_mod_half_pi": 2,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 232.455
+   }
+  },
+  {
+   "id": "G1-03-L",
+   "group": "G1",
+   "description": "unequal-arm L",
+   "label": "synthetic, inspired by one practitioner's description; not a measured office boundary",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     24.7,
+     0.0
+    ],
+    [
+     24.7,
+     6.3
+    ],
+    [
+     9.1,
+     6.3
+    ],
+    [
+     9.1,
+     15.8
+    ],
+    [
+     0.0,
+     15.8
+    ]
+   ],
+   "properties": {
+    "n": 6,
+    "reflex": 1,
+    "distinct_edge_directions_mod_half_pi": 1,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 242.05999999999997
+   }
+  },
+  {
+   "id": "G1-04-L-taper",
+   "group": "G1",
+   "description": "L with one tapered arm",
+   "label": "synthetic, inspired by one practitioner's description; not a measured office boundary",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     26.2,
+     0.0
+    ],
+    [
+     23.9,
+     6.8
+    ],
+    [
+     8.7,
+     6.8
+    ],
+    [
+     8.7,
+     14.9
+    ],
+    [
+     0.0,
+     14.9
+    ]
+   ],
+   "properties": {
+    "n": 6,
+    "reflex": 1,
+    "distinct_edge_directions_mod_half_pi": 2,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 240.81
+   }
+  },
+  {
+   "id": "G1-05-setback",
+   "group": "G1",
+   "description": "rectangle with a shallow set-back step",
+   "label": "synthetic, inspired by one practitioner's description; not a measured office boundary",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     30.5,
+     0.0
+    ],
+    [
+     30.5,
+     9.6
+    ],
+    [
+     12.2,
+     9.6
+    ],
+    [
+     12.2,
+     11.1
+    ],
+    [
+     0.0,
+     11.1
+    ]
+   ],
+   "properties": {
+    "n": 6,
+    "reflex": 1,
+    "distinct_edge_directions_mod_half_pi": 1,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 311.09999999999997
+   }
+  },
+  {
+   "id": "G1-06-rebate",
+   "group": "G1",
+   "description": "rebate (notch) plus set-back on one side",
+   "label": "synthetic, inspired by one practitioner's description; not a measured office boundary",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     25.4,
+     0.0
+    ],
+    [
+     25.4,
+     10.7
+    ],
+    [
+     16.9,
+     10.7
+    ],
+    [
+     16.9,
+     8.6
+    ],
+    [
+     11.3,
+     8.6
+    ],
+    [
+     11.3,
+     11.4
+    ],
+    [
+     0.0,
+     11.4
+    ]
+   ],
+   "properties": {
+    "n": 8,
+    "reflex": 2,
+    "distinct_edge_directions_mod_half_pi": 1,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 267.92999999999995
+   }
+  },
+  {
+   "id": "G1-07-two-setbacks",
+   "group": "G1",
+   "description": "two set-backs at different depths",
+   "label": "synthetic, inspired by one practitioner's description; not a measured office boundary",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     28.1,
+     0.0
+    ],
+    [
+     28.1,
+     6.2
+    ],
+    [
+     21.7,
+     6.2
+    ],
+    [
+     21.7,
+     9.5
+    ],
+    [
+     13.4,
+     9.5
+    ],
+    [
+     13.4,
+     13.3
+    ],
+    [
+     0.0,
+     13.3
+    ]
+   ],
+   "properties": {
+    "n": 8,
+    "reflex": 2,
+    "distinct_edge_directions_mod_half_pi": 1,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 296.75
+   }
+  },
+  {
+   "id": "G1-08-reentrant-taper",
+   "group": "G1",
+   "description": "taper plus re-entrant step",
+   "label": "synthetic, inspired by one practitioner's description; not a measured office boundary",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     23.2,
+     0.0
+    ],
+    [
+     23.2,
+     7.4
+    ],
+    [
+     15.8,
+     7.4
+    ],
+    [
+     12.9,
+     13.1
+    ],
+    [
+     1.8,
+     13.1
+    ],
+    [
+     1.8,
+     6.3
+    ],
+    [
+     0.0,
+     6.3
+    ]
+   ],
+   "properties": {
+    "n": 8,
+    "reflex": 2,
+    "distinct_edge_directions_mod_half_pi": 2,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 241.23499999999999
+   }
+  },
+  {
+   "id": "G1-09-T",
+   "group": "G1",
+   "description": "T-like region with offset arms",
+   "label": "synthetic, inspired by one practitioner's description; not a measured office boundary",
+   "vertices": [
+    [
+     5.2,
+     0.0
+    ],
+    [
+     13.9,
+     0.0
+    ],
+    [
+     13.9,
+     8.1
+    ],
+    [
+     21.3,
+     8.1
+    ],
+    [
+     21.3,
+     15.6
+    ],
+    [
+     0.0,
+     15.6
+    ],
+    [
+     0.0,
+     8.7
+    ],
+    [
+     5.2,
+     8.7
+    ]
+   ],
+   "properties": {
+    "n": 8,
+    "reflex": 2,
+    "distinct_edge_directions_mod_half_pi": 1,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 227.1
+   }
+  },
+  {
+   "id": "G1-10-U",
+   "group": "G1",
+   "description": "U-like region with arms of different height",
+   "label": "synthetic, inspired by one practitioner's description; not a measured office boundary",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     24.8,
+     0.0
+    ],
+    [
+     24.8,
+     14.3
+    ],
+    [
+     17.1,
+     14.3
+    ],
+    [
+     17.1,
+     6.9
+    ],
+    [
+     7.6,
+     6.9
+    ],
+    [
+     7.6,
+     13.2
+    ],
+    [
+     0.0,
+     13.2
+    ]
+   ],
+   "properties": {
+    "n": 8,
+    "reflex": 2,
+    "distinct_edge_directions_mod_half_pi": 1,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 275.97999999999996
+   }
+  },
+  {
+   "id": "G1-11-composite10",
+   "group": "G1",
+   "description": "composite: taper, set-backs, chamfer",
+   "label": "synthetic, inspired by one practitioner's description; not a measured office boundary",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     31.4,
+     0.0
+    ],
+    [
+     29.2,
+     8.3
+    ],
+    [
+     24.6,
+     8.3
+    ],
+    [
+     24.6,
+     11.9
+    ],
+    [
+     16.3,
+     11.9
+    ],
+    [
+     14.8,
+     16.7
+    ],
+    [
+     6.1,
+     16.7
+    ],
+    [
+     6.1,
+     13.4
+    ],
+    [
+     0.0,
+     13.4
+    ]
+   ],
+   "properties": {
+    "n": 10,
+    "reflex": 3,
+    "distinct_edge_directions_mod_half_pi": 3,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 394.55999999999995
+   }
+  },
+  {
+   "id": "G1-12-composite12",
+   "group": "G1",
+   "description": "composite: projection, set-backs, taper",
+   "label": "synthetic, inspired by one practitioner's description; not a measured office boundary",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     17.2,
+     0.0
+    ],
+    [
+     17.2,
+     -2.6
+    ],
+    [
+     33.5,
+     -2.6
+    ],
+    [
+     33.5,
+     9.8
+    ],
+    [
+     27.9,
+     9.8
+    ],
+    [
+     26.1,
+     14.6
+    ],
+    [
+     12.4,
+     14.6
+    ],
+    [
+     12.4,
+     11.3
+    ],
+    [
+     4.8,
+     11.3
+    ],
+    [
+     4.8,
+     7.7
+    ],
+    [
+     0.0,
+     7.7
+    ]
+   ],
+   "properties": {
+    "n": 12,
+    "reflex": 4,
+    "distinct_edge_directions_mod_half_pi": 2,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 442.0800000000001
+   }
+  },
+  {
+   "id": "G1-13-L-rot23",
+   "group": "G1",
+   "description": "G1-03 rotated by 23 degrees (non-axis drawing frame)",
+   "label": "synthetic, inspired by one practitioner's description; not a measured office boundary",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     22.736469880275276,
+     9.651058873685061
+    ],
+    [
+     20.27486377079285,
+     15.450239450435436
+    ],
+    [
+     5.914988056934783,
+     9.354833846002766
+    ],
+    [
+     2.203042336286682,
+     18.09962995380095
+    ],
+    [
+     -6.173551830130526,
+     14.543976684548559
+    ]
+   ],
+   "properties": {
+    "n": 6,
+    "reflex": 1,
+    "distinct_edge_directions_mod_half_pi": 1,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 242.06000000000006
+   }
+  },
+  {
+   "id": "G1-14-setbacks-rot-11",
+   "group": "G1",
+   "description": "G1-07 rotated by -11 degrees",
+   "label": "synthetic, inspired by one practitioner's description; not a measured office boundary",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     27.58372385487936,
+     -5.361732770080909
+    ],
+    [
+     28.766739626213937,
+     0.7243557672946075
+    ],
+    [
+     22.484325652148886,
+     1.9455333377044948
+    ],
+    [
+     23.113995336891485,
+     5.1849030430817855
+    ],
+    [
+     14.966489714275873,
+     6.768617704707107
+    ],
+    [
+     15.691563896706743,
+     10.498801001808232
+    ],
+    [
+     2.537759638508046,
+     13.055641539853932
+    ]
+   ],
+   "properties": {
+    "n": 8,
+    "reflex": 2,
+    "distinct_edge_directions_mod_half_pi": 1,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 296.75
+   }
+  },
+  {
+   "id": "G2-square4",
+   "group": "G2",
+   "description": "constructed optimum, area 16 (tests/test_correctness.py)",
+   "label": "",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0
+    ],
+    [
+     4.0,
+     4.0
+    ],
+    [
+     0.0,
+     4.0
+    ]
+   ],
+   "properties": {
+    "n": 4,
+    "reflex": 0,
+    "distinct_edge_directions_mod_half_pi": 1,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 16.0
+   }
+  },
+  {
+   "id": "G2-triangle64",
+   "group": "G2",
+   "description": "constructed optimum, area 6 (tests/test_correctness.py)",
+   "label": "",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     0.0,
+     4.0
+    ]
+   ],
+   "properties": {
+    "n": 3,
+    "reflex": 0,
+    "distinct_edge_directions_mod_half_pi": 2,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 12.0
+   }
+  },
+  {
+   "id": "G2-pentagon",
+   "group": "G2",
+   "description": "PENTAGON fixture (tests/test_correctness.py)",
+   "label": "",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.0
+    ],
+    [
+     3.0,
+     3.0
+    ],
+    [
+     5.0,
+     6.0
+    ],
+    [
+     -1.0,
+     4.0
+    ]
+   ],
+   "properties": {
+    "n": 5,
+    "reflex": 1,
+    "distinct_edge_directions_mod_half_pi": 4,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 22.0
+   }
+  },
+  {
+   "id": "G2-hexagon",
+   "group": "G2",
+   "description": "HEXAGON fixture (tests/test_correctness.py)",
+   "label": "",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     7.0,
+     1.0
+    ],
+    [
+     9.0,
+     6.0
+    ],
+    [
+     5.0,
+     4.0
+    ],
+    [
+     3.0,
+     8.0
+    ],
+    [
+     -1.0,
+     5.0
+    ]
+   ],
+   "properties": {
+    "n": 6,
+    "reflex": 1,
+    "distinct_edge_directions_mod_half_pi": 5,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 45.0
+   }
+  },
+  {
+   "id": "G2-random5-s100",
+   "group": "G2",
+   "description": "random_polygon(5, seed=100, min_radius=1, max_radius=10)",
+   "label": "",
+   "vertices": [
+    [
+     2.987930662503136,
+     3.885646171548308
+    ],
+    [
+     -7.873534921834826,
+     2.2913898274714075
+    ],
+    [
+     -1.5991069406576723,
+     -5.57115605524375
+    ],
+    [
+     -0.19471000244473166,
+     -1.7103358631747825
+    ],
+    [
+     0.6645674944426091,
+     -5.060058722847344
+    ]
+   ],
+   "properties": {
+    "n": 5,
+    "reflex": 1,
+    "distinct_edge_directions_mod_half_pi": 5,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 53.221330221143035
+   }
+  },
+  {
+   "id": "G2-random5-s101",
+   "group": "G2",
+   "description": "random_polygon(5, seed=101, min_radius=1, max_radius=10)",
+   "label": "",
+   "vertices": [
+    [
+     2.371536845899954,
+     6.555451287171909
+    ],
+    [
+     -2.868458250956877,
+     0.6008237561563328
+    ],
+    [
+     -2.614257311410467,
+     -1.4619434300216076
+    ],
+    [
+     3.1941169276947003,
+     -1.6534453764126384
+    ],
+    [
+     7.060119667553009,
+     -1.5664321564160675
+    ]
+   ],
+   "properties": {
+    "n": 5,
+    "reflex": 0,
+    "distinct_edge_directions_mod_half_pi": 5,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 45.826286207165445
+   }
+  },
+  {
+   "id": "G2-random5-s102",
+   "group": "G2",
+   "description": "random_polygon(5, seed=102, min_radius=1, max_radius=10)",
+   "label": "",
+   "vertices": [
+    [
+     2.662234187065226,
+     3.57708293469147
+    ],
+    [
+     3.1704268224303696,
+     5.740115042205282
+    ],
+    [
+     -4.749742643765108,
+     -3.8215803418840313
+    ],
+    [
+     -1.0363142087855937,
+     -0.9248646679076967
+    ],
+    [
+     -1.3469832592104394,
+     -5.611668183742319
+    ]
+   ],
+   "properties": {
+    "n": 5,
+    "reflex": 1,
+    "distinct_edge_directions_mod_half_pi": 5,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 17.106084322993503
+   }
+  },
+  {
+   "id": "G2-radial8",
+   "group": "G2",
+   "description": "benchmarks.families.radial_concave(8, seed=0)",
+   "label": "",
+   "vertices": [
+    [
+     5.590752113944271,
+     -8.291169447094159
+    ],
+    [
+     6.1350005448187614,
+     -1.1934271301899864
+    ],
+    [
+     8.291169447094159,
+     5.590752113944271
+    ],
+    [
+     1.1934271301899868,
+     6.1350005448187614
+    ],
+    [
+     -5.590752113944269,
+     8.291169447094159
+    ],
+    [
+     -6.13500054481876,
+     1.1934271301899926
+    ],
+    [
+     -8.291169447094159,
+     -5.590752113944269
+    ],
+    [
+     -1.1934271301899821,
+     -6.1350005448187614
+    ]
+   ],
+   "properties": {
+    "n": 8,
+    "reflex": 4,
+    "distinct_edge_directions_mod_half_pi": 2,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 176.7766952966369
+   }
+  },
+  {
+   "id": "G3-01-rebate-collinear",
+   "group": "G3",
+   "description": "rebate in one side; both side pieces on one line (kept as drawn)",
+   "label": "",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     25.4,
+     0.0
+    ],
+    [
+     25.4,
+     10.7
+    ],
+    [
+     16.9,
+     10.7
+    ],
+    [
+     16.9,
+     8.6
+    ],
+    [
+     11.3,
+     8.6
+    ],
+    [
+     11.3,
+     10.7
+    ],
+    [
+     0.0,
+     10.7
+    ]
+   ],
+   "properties": {
+    "n": 8,
+    "reflex": 2,
+    "distinct_edge_directions_mod_half_pi": 1,
+    "collinear_triples": 4,
+    "in_scope_expected": false,
+    "shapely_valid": true,
+    "area": 260.02
+   }
+  },
+  {
+   "id": "G3-02-setbacks-same-line",
+   "group": "G3",
+   "description": "two set-backs returning to the same building line (kept as drawn)",
+   "label": "",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     30.0,
+     0.0
+    ],
+    [
+     30.0,
+     8.0
+    ],
+    [
+     24.0,
+     8.0
+    ],
+    [
+     24.0,
+     11.0
+    ],
+    [
+     6.0,
+     11.0
+    ],
+    [
+     6.0,
+     8.0
+    ],
+    [
+     0.0,
+     8.0
+    ]
+   ],
+   "properties": {
+    "n": 8,
+    "reflex": 2,
+    "distinct_edge_directions_mod_half_pi": 1,
+    "collinear_triples": 4,
+    "in_scope_expected": false,
+    "shapely_valid": true,
+    "area": 294.0
+   }
+  },
+  {
+   "id": "G3-01-perturbed",
+   "group": "G3",
+   "description": "PERTURBED VARIANT of G3-01: left part of the top side raised by 0.03 m (a different input)",
+   "label": "",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     25.4,
+     0.0
+    ],
+    [
+     25.4,
+     10.7
+    ],
+    [
+     16.9,
+     10.7
+    ],
+    [
+     16.9,
+     8.6
+    ],
+    [
+     11.3,
+     8.6
+    ],
+    [
+     11.3,
+     10.73
+    ],
+    [
+     0.0,
+     10.73
+    ]
+   ],
+   "properties": {
+    "n": 8,
+    "reflex": 2,
+    "distinct_edge_directions_mod_half_pi": 1,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 260.359
+   }
+  },
+  {
+   "id": "G3-L16",
+   "group": "G3",
+   "description": "larger composite office-like region, 16 vertices (attempt only if pilot permits)",
+   "label": "",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     12.3,
+     0.0
+    ],
+    [
+     12.3,
+     -1.7
+    ],
+    [
+     27.9,
+     -1.7
+    ],
+    [
+     27.9,
+     4.6
+    ],
+    [
+     31.2,
+     4.6
+    ],
+    [
+     31.2,
+     13.8
+    ],
+    [
+     26.5,
+     13.8
+    ],
+    [
+     25.1,
+     17.9
+    ],
+    [
+     18.4,
+     17.9
+    ],
+    [
+     18.4,
+     15.2
+    ],
+    [
+     9.7,
+     15.2
+    ],
+    [
+     9.7,
+     18.6
+    ],
+    [
+     3.3,
+     18.6
+    ],
+    [
+     3.3,
+     11.4
+    ],
+    [
+     0.0,
+     9.9
+    ]
+   ],
+   "properties": {
+    "n": 16,
+    "reflex": 6,
+    "distinct_edge_directions_mod_half_pi": 3,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 504.745
+   }
+  },
+  {
+   "id": "G3-L20",
+   "group": "G3",
+   "description": "larger composite office-like region, 20 vertices (attempt only if pilot permits)",
+   "label": "",
+   "vertices": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     8.9,
+     0.0
+    ],
+    [
+     8.9,
+     -2.2
+    ],
+    [
+     21.6,
+     -2.2
+    ],
+    [
+     21.6,
+     -0.8
+    ],
+    [
+     33.7,
+     -0.8
+    ],
+    [
+     33.7,
+     5.3
+    ],
+    [
+     36.1,
+     5.3
+    ],
+    [
+     36.1,
+     12.9
+    ],
+    [
+     33.4,
+     16.8
+    ],
+    [
+     27.2,
+     16.8
+    ],
+    [
+     27.2,
+     19.7
+    ],
+    [
+     19.5,
+     19.7
+    ],
+    [
+     19.5,
+     17.3
+    ],
+    [
+     11.8,
+     17.3
+    ],
+    [
+     11.8,
+     20.4
+    ],
+    [
+     4.2,
+     20.4
+    ],
+    [
+     4.2,
+     14.6
+    ],
+    [
+     1.9,
+     14.6
+    ],
+    [
+     0.0,
+     10.2
+    ]
+   ],
+   "properties": {
+    "n": 20,
+    "reflex": 7,
+    "distinct_edge_directions_mod_half_pi": 3,
+    "collinear_triples": 0,
+    "in_scope_expected": true,
+    "shapely_valid": true,
+    "area": 666.235
+   }
+  }
+ ]
+}
