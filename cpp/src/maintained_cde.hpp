@@ -112,6 +112,8 @@ private:
     AutonomousStaircaseSweep& sweep_;SourceRayIndex left_,down_;
     std::vector<EEventRoute> routes_;bool include_e_;
     std::map<std::size_t,SourceRayIndex> rays_;History history_;MaintainedCdeResult result_;
+    std::optional<EventAngle> legacy_; // earliest route or first-exit key
+    std::optional<std::pair<std::int64_t,std::vector<EventAngle>>> crossings_; // chart, sorted guard crossings
 
     MaintainedCdeSweep(Polygon polygon,paper::VertexRef source,const SourceActiveInterval& interval,
                        const std::vector<EEventRoute>& routes,AutonomousStaircaseSweep& shared,bool include_e=true)
@@ -140,10 +142,49 @@ private:
                 if (key) consider(key->angle.shifted_quarters(-shift));
             }
         }
+        legacy_=external;
+        // The C3 root-tip and E pairing guards in select() compare heights
+        // across the two chains. Clipped oblique ends below or beside a moving
+        // foot or a vertex move continuously, so a guard can change while
+        // every step, foot edge and first-exit edge is unchanged. Schedule
+        // each such crossing exactly; select() then runs at every guard change.
+        // The height functions change only with the chains or the chart.
+        if (!crossings_ || crossings_->first!=position_.lap()*4+position_.quadrant())
+            crossings_=std::make_pair(position_.lap()*4+position_.quadrant(),guard_crossings());
+        const auto& found=crossings_->second;
+        const auto next=std::upper_bound(found.begin(),found.end(),position_);
+        if (next!=found.end()) consider(*next);
+        // Heights are charted per quadrant, so recompute at the next cut.
+        consider(EventAngle::cut(position_.lap(),position_.quadrant()+1));
         return external;
+    }
+    std::vector<EventAngle> guard_crossings() const {
+        const auto cs=chains({});
+        const auto uy=ray_shift_detail::local_point(interior_detail::vertex(polygon_,source_),position_).y;
+        std::array<std::vector<EventGerm>,2> heights{{{uy},{uy}}};
+        for (bool right:{false,true}) for (const auto& s:cs[right]) {
+            if (const auto o=oblique(s,right,position_)) {heights[right].push_back(o->first.y);heights[right].push_back(o->last.y);}
+            for (const auto e:{s.first,s.last}) if (tip(e))
+                heights[right].push_back(ray_shift_detail::local_point(interior_detail::vertex(polygon_,e.vertex),position_).y);
+        }
+        std::vector<EventAngle> out;
+        for (const auto& l:heights[0]) for (const auto& r:heights[1]) {
+            auto numerator=(l-r).numerator();polynomial_detail::trim(numerator);
+            if (numerator.size()<2) continue; // constant: no isolated crossing
+            for (auto& root:AlgebraicRoot::real_roots_in(std::move(numerator),ExactRational(0),std::nullopt))
+                out.push_back(EventAngle::at(position_.lap(),position_.quadrant(),std::move(root)));
+        }
+        std::sort(out.begin(),out.end());
+        return out;
     }
     Prepared prepare_external(const EventAngle& at) {
         const auto cs=chains({});Prepared pending{select(cs,at),{},at};
+        // A guard crossing or chart cut changes no chain, no foot edge and no
+        // first-exit edge, and supplies no closed patch. Families that stop
+        // qualifying are certified on their closed lifetimes, endpoints
+        // included, and new ones are certified from this angle, so the
+        // closed-event pool adds nothing here.
+        if (!legacy_ || at<*legacy_) {close(pending.next,at,pending.staged);return pending;}
         close(pending.next,at,pending.staged);closed(at,{},pending.next,pending.staged);deliver(at,cs,pending.staged);
         return pending;
     }
@@ -156,6 +197,7 @@ private:
         return pending;
     }
     void commit(Prepared pending,bool topology,bool relationship) {
+        if (topology) crossings_.reset();
         history_=std::move(pending.next);position_=pending.at;publish(std::move(pending.staged));
         if (topology) ++result_.topology_batches;
         if (relationship) ++result_.relationship_batches;

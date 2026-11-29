@@ -17,7 +17,7 @@ Every rectangle-search function accepts `PolygonInput`, which is either:
 - a Shapely `Polygon` without interior rings; or
 - an iterable of finite `(x, y)` coordinate pairs describing the outer ring.
 
-The polygon must be non-empty, valid according to Shapely, have positive area,
+The polygon must be non-empty, valid according to Shapely,
 and contain only finite coordinates. `MultiPolygon`, `GeometryCollection`, and
 line/point geometries are not accepted. The ring may be clockwise or
 counterclockwise and may repeat its closing point. Native preprocessing

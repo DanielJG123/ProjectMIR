@@ -65,9 +65,27 @@ requires the paper's horizontal first-exit incidence:
 
 For vertex tips the exact first-exit index verifies the owner edge, as well
 as finite oblique membership. For a source-foot endpoint, anchored staircase
-containment supplies the horizontal connector; its lifetime is already
-bounded by the source-foot and step histories. Overlapping height ranges
+containment supplies the horizontal connector. Overlapping height ranges
 alone do not create an E family.
+
+The selector's height tests compare clipped oblique ends across the two
+chains. A clipped end is the projection of a step endpoint (a vertex or a
+moving source foot) onto the oblique's edge, so its height moves while every
+step, foot edge and first-exit edge stays the same. An earlier version
+claimed that such a lifetime was bounded by the source-foot and step
+histories; that was false. Testing uncovered a 10-vertex star polygon
+where an E3 pair began to qualify between two scheduled events, so its
+interior optimum was never evaluated, and the mirror image of the polygon
+gave a larger answer.
+`MaintainedCdeSweep::guard_crossings()` now schedules, as relationship
+events, every root of a difference between a left-chain height and a
+right-chain height (clipped oblique ends, tip heights and the source height)
+within the current quadrant chart, plus the next quadrant cut. The C3
+root-tip guards use the same heights and are covered by the same events.
+Such a crossing changes no chain, foot edge or first-exit edge and supplies
+no closed patch, so only the families that stop qualifying are certified
+there (on their closed lifetimes, endpoints included); the closed-event pool
+is not re-evaluated.
 
 E1 retains the top sc and two bottom ccs. E2 adds either lateral tip. E3
 adds the upper corner when its oblique is endpoint-adjacent. Family histories

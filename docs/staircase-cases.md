@@ -386,7 +386,7 @@ implementation owners and regression links.
 | C-BC | Extra upper-left cc, second bottom sc or additional top sc | Respect C-1 through C-4 ownership; preserve repeated-role witnesses |
 | D2-BC | Extra bottom-left cc with top/bottom scs | Explicit D2 boundary equation, not just an MC search |
 | DE-OWNER | D1 gains remaining bottom cc | E3 producer remains active for D output |
-| E-REL | Paired-oblique relation ends without a chain topology change | Incidence event closes the lifetime |
+| E-REL | Paired-oblique relation starts or ends without a chain topology change | Incidence event closes the lifetime; a clipped oblique end crossing an opposite height is a scheduled relationship event (`guard_crossings`) |
 | E-ROUTE | Producer and consumer are different sources/charts | Event reaches the correct source, including across the cut |
 | F-LOSS | Pair or triplet first loses alignment | Event-derived F family and correct corner roles |
 | F-END | A corner reaches a polygon-edge endpoint | F endpoint BC survives finite-edge/rank handling |

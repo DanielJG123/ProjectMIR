@@ -99,6 +99,37 @@ void concave_end_to_end() {
             "F-only producer dependency closure differs from all-types inspection");
     std::cout<<"concave A--F and F dependency closure passed\n"<<std::flush;
 }
+// Regression case: a 10-vertex star polygon where the E pair (left edge 1,
+// right edge 6) of source 9 starts to qualify when a clipped oblique end
+// crosses the height of the opposite endpoint, between topology events.
+// Without that event its interior E3 optimum was lost; the mirror image found
+// it, so the answer depended on chirality.
+void guard_crossing_between_events() {
+    const std::vector<Point> v{{3.3697172356883898,0.79267534827548869},{2.5029154622879766,8.9151887629533473},
+        {-3.1894769719882059,2.9171856674941918},{-2.5035969987769686,0.93931697281409221},
+        {-4.8199411037122326,-0.22579658273017267},{-1.8237555637005909,-0.77135374932490985},
+        {-3.1497623236123546,-1.6066646027144216},{0.150997194950478,-4.6634712021706717},
+        {8.678059473141813,-2.3731603687620701},{2.4936227224101262,-0.48570139924119571}};
+    auto best_e3=[](const Polygon& p,std::size_t source) {
+        std::optional<QuadraticValue> best;
+        const auto begin=EventAngle::begin();const auto routes=prepare_e_routes(p,begin);
+        for (const auto& interval:source_active_intervals(p,{0,source},begin,begin.shifted_quarters(4))) {
+            MaintainedCdeSweep sweep(p,{0,source},interval,routes);while(sweep.advance()) {}
+            for (const auto& c:sweep.result().candidates) if (c.family.subtype==PaperSubtype::E3) {
+                require(algebraic_rectangle_contained(p,c.rectangle),"E3 candidate is not contained");
+                const auto area=c.rectangle.area();if (!best || *best<area) best=area;
+            }
+        }
+        return best;
+    };
+    Polygon mirrored;for (auto it=v.rbegin();it!=v.rend();++it) mirrored.outer.push_back({-it->x,it->y});
+    const QuadraticValue lo(ExactRational(325946383,10000000)),hi(ExactRational(325946384,10000000));
+    for (const auto& [polygon,source]:std::vector<std::pair<Polygon,std::size_t>>{{Polygon{v,{}},9},{mirrored,0}}) {
+        const auto best=best_e3(polygon,source);
+        require(best && lo<*best && *best<hi,"guard crossing lost the interior E3 optimum");
+    }
+    std::cout<<"guard crossing between events passed\n"<<std::flush;
+}
 void scope_errors() {
     SolverOptions options;options.enabled_types.clear();
     for (const auto& p:std::vector<Polygon>{
@@ -115,6 +146,7 @@ void scope_errors() {
 }
 }
 int main() {
-    try {scope_errors();exact_squares_and_geometry_keys();shared_topology_and_seam();analytic_convex_and_public_paths();concave_end_to_end();}
+    try {scope_errors();exact_squares_and_geometry_keys();shared_topology_and_seam();analytic_convex_and_public_paths();concave_end_to_end();
+         guard_crossing_between_events();}
     catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}
 }

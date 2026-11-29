@@ -211,8 +211,6 @@ def _validated_polygon(value: PolygonInput) -> tuple[ShapelyPolygon, list[list[C
         raise ValueError("polygon must not be empty")
     if not polygon.is_valid:
         raise ValueError(f"polygon must be valid: {explain_validity(polygon)}")
-    if polygon.area <= 0.0:
-        raise ValueError("polygon must have positive area")
 
     rings = [_coordinates(polygon.exterior.coords)]
     rings.extend(_coordinates(interior.coords) for interior in polygon.interiors)
