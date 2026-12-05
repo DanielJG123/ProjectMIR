@@ -1,5 +1,12 @@
 # ProjectMIR
 
+> **Superseded.** ProjectMIR was the first iteration of the author's dissertation project and is
+> kept here, read-only, as a record of that iteration. For new work, use its successors:
+> [exact-max-rectangle](https://github.com/DanielJG123/exact-max-rectangle) (the solver, also
+> [on PyPI](https://pypi.org/project/exact-max-rectangle/)) and
+> [pedestrian-ray-shooting](https://github.com/DanielJG123/pedestrian-ray-shooting) (the exact
+> ray-shooting and visibility library it uses).
+
 ProjectMIR finds a maximum-area rectangle of arbitrary orientation contained
 in a simple polygon. The public Python API accepts a Shapely polygon or plain
 coordinates and returns the rectangle geometry, dimensions, orientation,
